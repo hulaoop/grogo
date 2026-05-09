@@ -1,0 +1,11 @@
+services:
+  grogo:
+    build: .
+    stdin_open: true   # 保持终端输入开启（对话需要）
+    tty: true          # 分配伪终端
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - OPENAI_BASE_URL=${OPENAI_BASE_URL}
+      - MODEL_NAME=${MODEL_NAME}
+    volumes:
+      - ./user_memory.json:/app/user_memory.json  # 让记忆文件持久化到本机
